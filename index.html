@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galactic Energy Harvester</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel text-center">
+            <h1>Galactic Energy Harvester</h1>
+            <div class="currency-display">
+                <span class="energy-icon">⚡</span>
+                <span id="energy-amount">0</span>
+                <div class="energy-rate">(<span id="energy-rate">0</span> / sec)</div>
+            </div>
+            <div id="dark-matter-container" class="hidden">
+                <span class="dark-matter-icon">🌌</span>
+                Dark Matter: <span id="dark-matter-amount">0</span> 
+                <span class="multiplier-bonus">(+<span id="dark-matter-multiplier">0</span>% Bonus)</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Panel: The Core -->
+            <section class="core-panel glass-panel text-center">
+                <h2>Energy Core</h2>
+                <div class="core-container" id="energy-core">
+                    <div class="core-glow"></div>
+                    <div class="core-orb"></div>
+                </div>
+                <div class="click-power-info" style="margin-bottom: 20px;">
+                    Click Power: <span id="click-power">1</span>
+                </div>
+                <div class="buildings-container" id="buildings-container">
+                    <!-- Buildings will appear here -->
+                </div>
+            </section>
+
+            <!-- Right Panel: Upgrades -->
+            <section class="upgrades-panel glass-panel">
+                <div class="panel-header" id="upgrades-header" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+                    <h2 style="margin: 0;">Upgrades</h2>
+                    <span id="upgrades-toggle-icon">▼</span>
+                </div>
+                <div class="upgrades-list" id="upgrades-list">
+                    <!-- Upgrades will be injected here via JS -->
+                </div>
+            </section>
+
+            <!-- Dark Matter Shop -->
+            <section id="dm-shop-panel" class="upgrades-panel glass-panel dm-shop hidden" style="margin-top: 20px;">
+                <div class="panel-header dm-header" id="dm-header" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+                    <h2 style="margin: 0;">Dark Matter Shop</h2>
+                    <span id="dm-toggle-icon">▼</span>
+                </div>
+                <div class="upgrades-list" id="dm-upgrades-list">
+                    <!-- DM Upgrades will be injected here via JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Prestige Panel (Appears at bottom when conditions met) -->
+        <section id="prestige-panel" class="prestige-panel glass-panel hidden text-center">
+            <h2>Supernova Ready</h2>
+            <p>Your systems have reached critical mass. Initiate a Supernova to reset progress but gain Dark Matter.</p>
+            <button id="btn-prestige" class="btn-prestige">Initiate Supernova (Gain <span id="pending-dark-matter">0</span> Dark Matter)</button>
+        </section>
+        
+        <!-- Save/Load Controls -->
+        <div class="game-controls">
+            <button id="btn-save" class="btn-control">Save Game</button>
+            <button id="btn-reset" class="btn-control btn-danger">Hard Reset</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
